@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>happy anniversary 💙</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { 
+            text-align: center; font-family: 'Arial', sans-serif; 
+            background-color: #d0ebff; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            height: 100vh; margin: 0; overflow: hidden;
+        }
+        .container { padding: 20px; z-index: 1; }
+        img { 
+            width: 280px; height: 280px; object-fit: cover; 
+            border-radius: 20px; border: 8px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15); margin-bottom: 20px; 
+        }
+        h1 { color: #0077cc; font-size: 2rem; margin-bottom: 30px; text-shadow: 1px 1px 0px white; }
+        .buttons { display: flex; justify-content: center; align-items: center; gap: 15px; }
+        #yesBtn { background-color: #228be6; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        #noBtn { background-color: #adb5bd; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 50px; cursor: pointer; }
+    </style>
+</head>
+<body onclick="playMusic()">
+
+    <div id="player"></div>
+
+    <div class="container" id="mainContainer">
+        <img id="imageDisplay" src="https://i.ibb.co/F4Hx7Dyk/b7010775c92a46729a90a35d99fe061e.jpg" alt="Us">
+        <h1 id="question">may i be yours? (officially, you always had the key to my heart anyway)? 💙</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onclick="handleNoClick()">No</button>
+        </div>
+    </div>
+
+    <script>
+        // YouTube API Load
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        var player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0',
+                width: '0',
+                videoId: 'Q49pnA4jsp8',
+                playerVars: { 'autoplay': 1, 'loop': 1, 'playlist': 'Q49pnA4jsp8' },
+                events: { 'onReady': onPlayerReady }
+            });
+        }
+
+        function onPlayerReady(event) {
+            event.target.mute(); // Mute initially to allow autoplay
+            event.target.playVideo();
+        }
+
+        function playMusic() {
+            if (player) {
+                player.unMute();
+                player.setVolume(100);
+                player.playVideo();
+            }
+        }
+
+        let yesSize = 18;
+        let noClickCount = 0;
+        const noTexts = ["are you sure", "PICK YES.", "i said yes.", "please?", "YES YES YES", "just say you hate me"];
+
+        function handleNoClick() {
+            playMusic(); // Trigger music on click
+            yesSize += 40;
+            const yesBtn = document.getElementById('yesBtn');
+            yesBtn.style.fontSize = yesSize + "px";
+            yesBtn.style.padding = (yesSize/1.2) + "px " + (yesSize*1.5) + "px";
+            
+            const noBtn = document.getElementById('noBtn');
+            if(noClickCount < noTexts.length) {
+                noBtn.innerText = noTexts[noClickCount];
+                noClickCount++;
+            }
+        }
+
+        function celebrate() {
+            playMusic(); // Trigger music on click
+            confetti({
+                particleCount: 150, spread: 70, origin: { y: 0.6 },
+                colors: ['#0077cc', '#74c0fc', '#ffffff']
+            });
+
+            document.getElementById('mainContainer').innerHTML = `
+                <img src="https://i.ibb.co/60606dFZ/364c53c0942b18c41107d9f07ab598aa.jpg">
+                <h1 style="color: #0077cc;">YAYY LITERALLY US BTW!! 💙</h1>
+            `;
+        }
+    </script>
+</body>
+</html>
